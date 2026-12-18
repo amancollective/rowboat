@@ -1,0 +1,11 @@
+# One-click deploy: Netlify serves the app folder as it is. There is no build step.
+[build]
+  publish = "app"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

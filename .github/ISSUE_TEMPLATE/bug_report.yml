@@ -1,0 +1,33 @@
+name: Something's broken
+description: Rowboat isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Converting a PDF
+        - Converting a CSV, OFX or QIF file
+        - The balance check
+        - Downloading the spreadsheet
+        - Running it on my own computer
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What the statement looks like
+      description: Describe the layout, or paste two or three rows with the numbers and names changed. Never attach a real statement. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Chrome on Windows, Safari on iPhone

@@ -1,0 +1,32 @@
+{
+  "name": "rowboat",
+  "version": "1.0.0",
+  "description": "Turn PDF bank statements into clean spreadsheets, with every balance checked. Runs entirely in your browser.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/rowboat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/rowboat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/rowboat/issues"
+  },
+  "keywords": [
+    "bank-statement",
+    "pdf-to-excel",
+    "pdf-to-csv",
+    "bookkeeping",
+    "converter",
+    "privacy"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}

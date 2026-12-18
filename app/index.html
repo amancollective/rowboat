@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rowboat: bank statement PDFs to spreadsheets</title>
+  <meta name="description" content="Turn PDF bank statements into clean spreadsheets, with every balance checked. Runs entirely in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Rowboat" class="logo" width="200" height="57">
+    <p class="tag">PDF bank statements in, clean spreadsheets out.</p>
+  </header>
+
+  <main>
+    <section class="drop" id="drop" tabindex="0" aria-describedby="privacy">
+      <input type="file" id="pick" multiple accept=".pdf,.csv,.txt,.ofx,.qfx,.qif,application/pdf,text/csv" hidden>
+      <p class="drop-title">Drop bank statements here</p>
+      <p class="drop-sub">PDF, CSV, OFX or QIF. As many as you like.</p>
+      <button type="button" class="btn" id="choose">Choose files</button>
+      <p class="privacy" id="privacy">Your statements never leave this browser. Nothing is uploaded, and nothing is kept after you close the tab.</p>
+    </section>
+
+    <section class="options" aria-label="Options">
+      <label>Dates on these statements are
+        <select id="order">
+          <option value="auto">worked out for me</option>
+          <option value="dmy">day first (31/01/2024)</option>
+          <option value="mdy">month first (01/31/2024)</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="list" class="list" aria-live="polite"></section>
+
+    <section class="export" id="export" hidden>
+      <h2>Download</h2>
+      <div class="export-row">
+        <button type="button" class="btn" id="dl-xlsx">Excel</button>
+        <button type="button" class="btn ghost" id="dl-csv">CSV</button>
+        <button type="button" class="btn ghost" id="dl-ofx">OFX for accounting apps</button>
+        <label class="check"><input type="checkbox" id="combine"> Put every statement on one sheet</label>
+        <button type="button" class="link" id="clear">Clear all</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Rowboat is free and open source. <a href="https://github.com/amancollective/rowboat">Source code</a> · <a href="https://amandudeja.com">Help setting it up for your firm</a></p>
+  </footer>
+
+  <template id="card">
+    <article class="card">
+      <header class="card-head">
+        <div>
+          <h3 class="name"></h3>
+          <p class="meta"></p>
+        </div>
+        <p class="status"></p>
+        <button type="button" class="link remove">Remove</button>
+      </header>
+      <div class="unlock" hidden>
+        <label>This PDF has a password <input type="password" class="pw" autocomplete="off"></label>
+        <button type="button" class="btn small open">Open</button>
+        <span class="pw-error"></span>
+      </div>
+      <details class="rows">
+        <summary>Check and edit the rows</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Description</th><th class="num">Money out</th><th class="num">Money in</th><th class="num">Balance</th><th><span class="sr">Actions</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+  </template>
+</body>
+</html>
