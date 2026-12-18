@@ -63,7 +63,7 @@ test('Excel file is a valid workbook with real dates and numbers', () => {
 import openpyxl, sys
 wb = openpyxl.load_workbook(sys.argv[1])
 ws = wb.worksheets[0]
-print(wb.sheetnames, ws['A2'].value.date(), ws['C2'].value, ws['B3'].value)`, file], { encoding: 'utf8' });
+print(wb.sheetnames, ws['A2'].value.date(), ws['C2'].value, ws['B3'].value)`, file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   } catch { return; } // python3 with openpyxl isn't on every machine; the zip checks above still ran
   assert.equal(out.trim(), "['March', 'April'] 2024-03-01 4.5 =SUM(A1)");
 });

@@ -71,7 +71,7 @@ Copy everything inside the `app` folder to your web server. It needs no database
 
 ### On your own computer
 
-You need [Node.js](https://nodejs.org) 20 or newer. Nothing else gets installed.
+You need [Node.js](https://nodejs.org) 22 or newer. Nothing else gets installed.
 
 ```bash
 git clone https://github.com/amancollective/rowboat.git

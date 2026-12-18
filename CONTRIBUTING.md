@@ -10,7 +10,7 @@ Thanks for helping. Rowboat reads bank statements in the browser and never uploa
 
 ## Working on the code
 
-You need [Node.js](https://nodejs.org) 20 or newer. There's nothing to install: the only library, pdf.js, is already in `app/vendor/`.
+You need [Node.js](https://nodejs.org) 22 or newer. There's nothing to install: the only library, pdf.js, is already in `app/vendor/`.
 
 ```bash
 npm run dev     # open http://localhost:4321
