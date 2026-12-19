@@ -77,3 +77,6 @@ tr.off td.bal .cell { color: var(--bad); }
   .card-head { grid-template-columns: 1fr auto; }
   .card-head .status { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Keep the hidden attribute working on elements that set their own display. */
+[hidden] { display: none !important; }
